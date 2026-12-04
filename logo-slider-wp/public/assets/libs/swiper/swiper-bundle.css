@@ -546,6 +546,16 @@
 .lgx_logo_slider_app .swiper-coverflow {
 }
 
+/* ../work/scratch/6.5.0-G07/swiper-src/node_modules/swiper/modules/a11y.css */
+.lgx_logo_slider_app .swiper .swiper-notification {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  opacity: 0;
+  z-index: -1000;
+}
+
 /* scripts/swiper-build/entry.css */
 .lgx_logo_slider_app .lgx-swiper-fallback {
   overflow: visible;

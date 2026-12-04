@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Filter the wrapper edition slug (`'free'` or `'pro'`).
  *
- * Pro (`logicex/loader.php`) filters this to `'pro'`.
+ * Pro filters this to `'pro'`.
  *
  * @param string $edition_slug Default `'free'`.
  */

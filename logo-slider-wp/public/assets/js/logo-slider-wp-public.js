@@ -38,6 +38,11 @@
 	*/
 
 	// Update date : 05.07.2026, By : @VibeLogic
+	function parseFiniteInt( val, fallback ) {
+		var parsed = parseInt( val, 10 );
+		return isFinite( parsed ) ? parsed : fallback;
+	}
+
 	function applySwiperFallback( el, showcaseId, spaceAttr, err ) {
 		if (el.classList.contains('lgx-swiper-fallback')) {
 			return;
@@ -121,11 +126,11 @@
 					try {
 						lgxLogoSwiper = new SwiperCtor(this, {
 							loop: lgxLogoTicker == true ? true : lgxLogoCarouselDataAttr.infinite,
-						speed: parseInt(lgxLogoCarouselDataAttr.speed),
+						speed: parseFiniteInt(lgxLogoCarouselDataAttr.speed, 450),
 						autoplay:
 							lgxLogoAutoplay == true
 								? {
-									delay: lgxLogoTicker == true ? 0 : parseInt(lgxLogoCarouselDataAttr.delay),
+									delay: lgxLogoTicker == true ? 0 : parseFiniteInt(lgxLogoCarouselDataAttr.delay, 1500),
 									disableOnInteraction: false,
 									// Task 014 (B38) Item 3: was `lgxLogoCarouselDataAttr.pause`.
 									// Found during live verification that Swiper's OWN internal
@@ -156,8 +161,8 @@
 									enabled: !lgxTickerReducedMotion,
 								}
 								: false,
-						spaceBetween: parseInt(lgxLogoCarouselDataAttr.space),
-						slidesPerView: parseInt(lgxLogoCarouselDataAttr.item_mobile),
+						spaceBetween: parseFiniteInt(lgxLogoCarouselDataAttr.space, 0),
+						slidesPerView: parseFiniteInt(lgxLogoCarouselDataAttr.item_mobile, 2),
 						allowTouchMove: lgxLogoCarouselDataAttr.move,
 						simulateTouch: lgxLogoCarouselDataAttr.simulate,
 						grabCursor: lgxLogoCarouselDataAttr.grab,
@@ -176,7 +181,7 @@
 									type: 'bullets',
 									clickable: true,
 									dynamicBullets: lgxLogoCarouselDataAttr.dynamic,
-									dynamicMainBullets: parseInt(lgxLogoCarouselDataAttr.bullets_no),
+									dynamicMainBullets: parseFiniteInt(lgxLogoCarouselDataAttr.bullets_no, 1),
 								}
 								: false,
 						navigation:
@@ -190,16 +195,16 @@
 
 						breakpoints: {
 							320: {
-								slidesPerView: parseInt(lgxLogoCarouselDataAttr.item_mobile),
+								slidesPerView: parseFiniteInt(lgxLogoCarouselDataAttr.item_mobile, 2),
 							},
 							768: {
-								slidesPerView: parseInt(lgxLogoCarouselDataAttr.item_tablet),
+								slidesPerView: parseFiniteInt(lgxLogoCarouselDataAttr.item_tablet, 3),
 							},
 							992: {
-								slidesPerView: parseInt(lgxLogoCarouselDataAttr.item_desk),
+								slidesPerView: parseFiniteInt(lgxLogoCarouselDataAttr.item_desk, 4),
 							},
 							1200: {
-								slidesPerView: parseInt(lgxLogoCarouselDataAttr.item_large),
+								slidesPerView: parseFiniteInt(lgxLogoCarouselDataAttr.item_large, 5),
 							},
 						},
 						loopAddBlankSlides: true,

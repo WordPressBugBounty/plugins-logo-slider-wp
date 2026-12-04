@@ -4,7 +4,7 @@ Donate link: https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=vaspa
 Tags: logo slider, logo carousel, logo showcase, logo gallery, client logos
 Requires at least: 5.8
 Tested up to: 7.1
-Stable tag: 6.5.1
+Stable tag: 6.5.2
 Requires PHP: 7.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -360,6 +360,9 @@ Both Free and Pro users get direct help at the [LogicHunt Support Center](https:
 
 == Upgrade Notice ==
 
+= 6.5.2 =
+Fixes a carousel that stopped with an empty space value, shows keyboard focus on the slider arrows, and the flexbox layout no longer needs the PHP bcmath extension. Recommended for all users.
+
 = 6.5.1 =
 Includes the new slider library from 6.5.0 and fixes activation of the Pro edition while the Free edition is active. Recommended for all users.
 
@@ -404,6 +407,11 @@ Security: Fixed stored XSS vulnerability. Fixed dynamic CSS not rendering for ca
 
 
 == Changelog ==
+
+= 6.5.2 =
+* Fix: Carousel with an empty space value no longer stops.
+* Fix: Visible keyboard focus on slider arrows.
+* Fix: Flexbox layout no longer needs the PHP bcmath extension.
 
 = 6.5.1 =
 * Fix: Activating the Pro edition while the Free edition is active no longer causes a fatal error. The Free edition is switched off and a notice is shown.

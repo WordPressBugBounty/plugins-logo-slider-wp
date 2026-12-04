@@ -10,7 +10,7 @@
  * Plugin Name:       Logo Slider WP
  * Plugin URI:        https://logichunt.com/product/wordpress-logo-slider/
  * Description:       Ultimate & Most Popular Responsive Logo Showcase Slider. Display Unlimited Client, Supporter, Partner, Sponsor, or Brand Logo with Infinite Slides Loop.
- * Version:           6.5.1
+ * Version:           6.5.2
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            LogicHunt
@@ -44,7 +44,7 @@ $lgx_ls_other_edition_loaded = ( defined( 'LGX_LS_PLUGIN_BASE' ) && plugin_basen
     || class_exists( 'Lgx_Pro_Locking', false );
 
 //plugin definition specific constants
-defined( 'LGX_LS_PLUGIN_VERSION' )        or define( 'LGX_LS_PLUGIN_VERSION', '6.5.1' );
+defined( 'LGX_LS_PLUGIN_VERSION' )        or define( 'LGX_LS_PLUGIN_VERSION', '6.5.2' );
 defined( 'LGX_LS_PLUGIN_BASE' )           or define( 'LGX_LS_PLUGIN_BASE', plugin_basename( __FILE__ ) );
 defined( 'LGX_LS_PLUGIN_ROOT_PATH' )      or define( 'LGX_LS_PLUGIN_ROOT_PATH', plugin_dir_path( __FILE__ ) );
 defined( 'LGX_LS_PLUGIN_ROOT_URL' )       or define( 'LGX_LS_PLUGIN_ROOT_URL', plugin_dir_url( __FILE__ ) );

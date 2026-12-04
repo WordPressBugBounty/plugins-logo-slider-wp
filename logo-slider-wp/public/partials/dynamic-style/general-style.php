@@ -130,7 +130,7 @@ $lgx_logo_width_property_free = in_array( $lgx_logo_width_property_raw, array( '
  * Filter the resolved CSS width property for logo items.
  *
  * Free defaults to clamping `'width'` / `'min-width'` to `'max-width'`.
- * Pro (`logicex/loader.php`) restores the raw property value.
+ * Pro restores the raw property value.
  *
  * @param string $lgx_logo_width_property_free Free-clamped property value.
  * @param string $lgx_logo_width_property_raw  Sanitized stored property value.

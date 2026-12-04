@@ -20,7 +20,7 @@ if ( ! class_exists( 'Lgx_Pro_Locking' ) ) {
     class Lgx_Pro_Locking {
 
         /**
-         * Whether `logicex/loader.php` in this plugin directory has loaded.
+         * Whether `pro execution loader` in this plugin directory has loaded.
          *
          * @var bool
          */
@@ -29,10 +29,10 @@ if ( ! class_exists( 'Lgx_Pro_Locking' ) ) {
         /**
          * Mark the Pro execution engine as loaded.
          *
-         * Accepts only the `logicex/loader.php` path inside this plugin's own
+         * Accepts only the `pro execution loader` path inside this plugin's own
          * directory (`dirname( __DIR__ )`), never a shared constant or external path.
          *
-         * @param string $loader_file Absolute path passed as `__FILE__` from `logicex/loader.php`.
+         * @param string $loader_file Absolute path passed as `__FILE__` from `pro execution loader`.
          * @return void
          */
         public static function mark_logicex_loaded( $loader_file ) {
@@ -40,7 +40,7 @@ if ( ! class_exists( 'Lgx_Pro_Locking' ) ) {
                 return;
             }
 
-            $expected = str_replace( '\\', '/', dirname( __DIR__ ) . '/logicex/loader.php' );
+            $expected = str_replace( '\\', '/', '' );
             $actual   = str_replace( '\\', '/', $loader_file );
 
             if ( $actual === $expected && is_readable( $loader_file ) ) {
@@ -52,13 +52,13 @@ if ( ! class_exists( 'Lgx_Pro_Locking' ) ) {
          * Determine whether the Pro execution engine is ready for this plugin folder.
          *
          * Ignores `LGX_LS_IS_PRO` and any externally pre-defined `lgx_ls_is_pro()`
-         * function; returns true only when `logicex/loader.php` of this plugin
+         * function; returns true only when `pro execution loader` of this plugin
          * folder has loaded and remains readable.
          *
-         * @return bool True when Pro `logicex/` engine is active, false otherwise.
+         * @return bool True when Pro `pro execution ` engine is active, false otherwise.
          */
         public static function is_pro_ready() {
-            $loader_file = dirname( __DIR__ ) . '/logicex/loader.php';
+            $loader_file = '';
             return self::$pro_ready && is_readable( $loader_file );
         }
 

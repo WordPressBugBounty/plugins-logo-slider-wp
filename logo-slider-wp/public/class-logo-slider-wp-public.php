@@ -105,6 +105,35 @@ if ( ! function_exists( 'lgx_ls_css_value' ) ) {
 }
 
 /**
+ * 100 / $n as a string with 8 decimals, truncated: the same string as bcdiv( '100', $n, 8 ),
+ * with integer maths only (T-932: bcmath is an optional PHP extension). $n must be >= 1.
+ *
+ * @param int $n Column count (>= 1).
+ * @return string For example "33.33333333".
+ */
+if ( ! function_exists( 'lgx_ls_percent_of' ) ) {
+    function lgx_ls_percent_of( $n ) {
+        $n = (int) $n;
+        if ( $n < 1 ) {
+            $n = 1; // Callers keep the T-292 guard; this only stops a division by zero.
+        }
+        // Long division, one digit at a time: no float, no rounding, no 10^10 literal (32-bit PHP safe).
+        $out = intdiv( 100, $n ) . '.';
+        $rem = 100 % $n;
+        for ( $i = 0; $i < 8; $i++ ) {
+            if ( $rem > intdiv( PHP_INT_MAX, 10 ) ) {
+                $out .= '0'; // Only for absurd column counts; avoids an integer overflow.
+                continue;
+            }
+            $rem *= 10;
+            $out .= intdiv( $rem, $n );
+            $rem  = $rem % $n;
+        }
+        return $out;
+    }
+}
+
+/**
  * The public-facing functionality of the plugin.
  *
  * Defines the plugin name, version, and two examples hooks for how to
